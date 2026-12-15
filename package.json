@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-purge",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "DSH Web plugin: purge archived sessions for real and reclaim attachment blobs no remaining session references.",
   "license": "MIT",
   "author": "w1w218",

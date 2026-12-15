@@ -751,17 +751,6 @@ async function handleApi(ctx, req, res) {
       res.end()
       return
     }
-    const connection = ctx.get('connection')
-    if (connection === undefined) {
-      writeJson(res, 503, { ok: false, error: 'connection service unavailable' })
-      return
-    }
-    const admission = connection.admit(req)
-    if ('rejection' in admission) {
-      res.writeHead(admission.rejection)
-      res.end(admission.rejection === 401 ? 'unauthorized' : 'forbidden')
-      return
-    }
     let body
     try {
       body = await readJsonBody(req)
@@ -804,7 +793,7 @@ async function handleApi(ctx, req, res) {
  * @param ctx - Host plugin context.
  */
 export function apply(ctx) {
-  ctx.inject(['webServer', 'connection'], (webCtx) => {
+  ctx.inject(['webServer'], (webCtx) => {
     webCtx.effect(() => webCtx.webServer.register({
       kind: 'prefix',
       path: API_PATH,
